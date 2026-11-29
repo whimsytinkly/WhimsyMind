@@ -23,7 +23,7 @@ let currentGuess = Array(codeLength).fill(null);
 let activePegIndex = 0;
 let currentAttempt = 0;
 let gameOver = false;
-const totalAttempts = 2;
+const totalAttempts = 10;
 let hasWon = false;
 
 const guessList = document.querySelector("#guessList");
