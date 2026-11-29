@@ -66,7 +66,7 @@
 
 .guess-row {
     display: grid;
-    grid-template-columns: 24px 1fr 64px;
+    grid-template-columns: 48px 1fr 64px;
     align-items: center;
     gap: var(--space-md);
     padding: var(--space-sm) var(--space-md);
@@ -79,6 +79,19 @@
     box-shadow: 0 0 12px color-mix(
         in srgb,
         var(--color-focus) 35%,
+        transparent
+    );
+}
+
+.guess-row.completed {
+    border-color: #555B66;
+}
+
+.guess-row.winning {
+    border-color: var(--color-success);
+    box-shadow: 0 0 12px color-mix(
+        in srgb,
+        var(--color-success) 45%,
         transparent
     );
 }
@@ -143,4 +156,124 @@
 .colour-option:hover {
     transform: scale(1.1);
     box-shadow: 0 0 10px currentColor;
+}
+
+/* ================================ */
+/* Feedback Pegs */
+/* ================================ */
+
+.feedback-peg.black {
+    background: #30343B;
+    border: 2px solid #AAB2BD;
+    box-shadow: 0 0 5px rgba(170, 178, 189, 0.35);
+}
+
+.feedback-peg.white {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+}
+
+
+/* ================================ */
+/* Confetti */
+/* ================================ */
+
+#confettiContainer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 999;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 8px;
+    height: 12px;
+    opacity: 0;
+    animation: confetti-fall 3s ease-in forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+
+/* ================================ */
+/* Modal */
+/* ================================ */
+
+#gameResultModal {
+    display: none;
+}
+
+#gameResultModal.show {
+    display: flex;
+}
+
+.modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-md);
+}
+
+#gameResultModal .modal {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+}
+
+#gameResultModal .modal-header button {
+    background: transparent;
+    color: var(--color-subtext);
+    border: none;
+    padding: var(--space-xs);
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+#gameResultModal .modal-header button:hover {
+    color: var(--color-primary);
+}
+
+#gameResultModal .modal-header button {
+    align-self: flex-start;
+    margin-top: 0;
+    line-height: 1;
+}
+
+.secret-code-reveal {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.secret-code-peg {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    box-shadow: var(--shadow-sm);
+}
+
+#resultMessage.mystery {
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+#resultMessage.mystery:hover {
+    color: var(--color-primary);
 }
